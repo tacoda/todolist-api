@@ -1,0 +1,22 @@
+require "test_helper"
+
+class <%= class_name %>ClientTest < ActiveSupport::TestCase
+  setup do
+    @client = <%= class_name %>Client.new(token: "test")
+  end
+
+  test "posts" do
+    stub_request(:get, "https://example.com/posts")
+    @client.posts
+  end
+
+  test "update post" do
+    stub_request(:patch, "https://example.com/posts/1").with(body: { "post" => { "description" => "Hello world" } })
+    @client.update_post(1, description: "Hello world")
+  end
+
+  test "delete post" do
+    stub_request(:delete, "https://example.com/posts/1")
+    @client.delete_post(1)
+  end
+end
